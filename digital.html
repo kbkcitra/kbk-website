@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="KBKOp and MaiOrder: business apps built in-house by KBK Citra Waja for homestays, shops and restaurants in Malaysia. Request the user manual.">
+<meta name="description" content="KBKOp, MaiOrder and MaiStay: apps built in-house by KBK Citra Waja for homestays, shops, restaurants and stays across Malaysia. Request the user manual.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="KBK Digital · KBKOp &amp; MaiOrder apps"><meta property="og:description" content="KBKOp and MaiOrder: business apps built in-house by KBK Citra Waja for homestays, shops and restaurants in Malaysia. Request the user manual.">
+<meta property="og:title" content="KBK Digital · KBKOp, MaiOrder &amp; MaiStay"><meta property="og:description" content="KBKOp, MaiOrder and MaiStay: apps built in-house by KBK Citra Waja for homestays, shops, restaurants and stays across Malaysia. Request the user manual.">
 <meta property="og:image" content="https://kbkcitrawaja.my/og-kbk2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="KBK Citra Waja"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0A1330">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://kbkcitrawaja.my/digital">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
@@ -244,6 +244,7 @@ footer{border-top:1px solid var(--line);padding-block:36px;color:var(--ink-2);fo
 .cart{background:#F4F1E8;color:#1B2140;border-radius:10px;padding:10px}.cart small{font-weight:700}.cart p{margin:6px 0;font-size:12px}.pay{display:flex;gap:6px;margin-top:10px}.pay span{flex:1;text-align:center;background:#2FBF94;color:#06231B;border-radius:6px;padding:6px 0;font-weight:700;font-size:11px}.pay span+span{background:#4C7DFF;color:#fff}
 @media (max-width:480px){.mk-pos{grid-template-columns:1fr}.mk-tix{grid-template-columns:1fr 1fr}.mk-tix .tk:last-child{grid-column:span 2}}
 .shot{margin:0;border-radius:14px;overflow:hidden;border:1px solid #2A3D78;background:#0B1532;box-shadow:0 18px 40px rgba(0,0,0,.35)}.shot img{display:block;width:100%;height:auto;max-height:560px;object-fit:cover;object-position:top}.shot figcaption{font-size:12.5px;color:var(--ink-2);padding:8px 12px;border-top:1px solid #2A3D78}
+.ms-band{padding-block:clamp(36px,6vw,72px)}.ms-band-img{display:block;width:100vw;margin-left:calc(50% - 50vw);line-height:0;background:#000}.ms-band-img img{display:block;width:100%;height:auto;max-height:620px;object-fit:cover}.ms-band-txt{display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:18px 32px;align-items:end;margin-top:clamp(22px,4vw,36px)}.ms-band-txt h2{margin-top:10px}.ms-band-txt .lead{margin-top:12px;max-width:62ch}.ms-band .dg-cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}.ms-y{background:#FBC701!important;color:#14130E!important}@media (max-width:760px){.ms-band-txt{grid-template-columns:1fr}.ms-band .dg-cta{justify-content:flex-start}}
 .dg-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dg-pair .shot img{max-height:330px}
 .dg-note{color:var(--ink-2);font-size:13px;margin-top:22px}
 .dg-dev{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:center;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,4vw,40px)}
@@ -474,6 +475,9 @@ function home(){const nStay=DB.Locations.filter(l=>l.biz_id==='daleena'&&on(l)).
 <div class="meta"><span><b>${BIZ.length}</b> enterprises</span><span><b>${nStay}</b> places to stay</span><span><b>${DB.Locations.filter(on).length}</b> locations</span></div></section>
 <section id="businesses"><h2 class="center">What we do</h2><p class="lead center" style="margin-top:14px">Choose a business to see what we offer, our prices and how to book.</p>
 <div class="grid">${BIZ.map(card).join('')}</div></section>
+<section id="maistay-band" class="ms-band"><a class="ms-band-img" href="https://www.maistay.com" target="_blank" rel="noopener"><img loading="lazy" src="apps/maistay-banner.webp" alt="MaiStay: Great stays. Better deals. Made easy. www.maistay.com"></a>
+<div class="ms-band-txt"><div><div class="eyebrow">New · MaiStay by KBK Citra Waja</div><h2>Book homestays and hotels across Malaysia</h2><p class="lead">Book at the host&#39;s own price with no booking fee, or set your budget and let verified hosts make you an offer.</p></div>
+<div class="dg-cta"><a class="wa-btn ms-y" href="https://www.maistay.com" target="_blank" rel="noopener">Visit maistay.com ${ARROW}</a><a class="ghost-btn" href="#digital" data-goto="app-maistay">How it works</a></div></div></section>
 <section id="about"><div class="teaser">
  <div class="t-portrait"><img src="${CEO}" alt="Ku Mohd Afif Bin Ku Ishak, Founder and CEO of KBK Citra Waja"></div>
  <div><div class="eyebrow">Our story</div><h2 style="margin-top:10px">It started with our own front door</h2>
@@ -501,7 +505,7 @@ const FACTS={
  matsatay:['Satay production line','Satay ayam · daging · kambing','Goreng panas & blended drinks','TV for diners','Set up in 2 months'],
 };
 // ===== KBK Digital (apps) page =====
-const APPIMG={"maiorder-sell": "apps/maiorder-sell.webp", "kbkop-home": "apps/kbkop-home.webp", "kbkop-reservations": "apps/kbkop-reservations.webp", "kbkop-activity": "apps/kbkop-activity.webp", "kbkop-cleaning": "apps/kbkop-cleaning.webp", "maiorder-business": "apps/maiorder-business.webp", "kbkop-barber": "apps/kbkop-barber.webp", "maiorder-topmenu": "apps/maiorder-topmenu.webp", "maiorder-recipes": "apps/maiorder-recipes.webp", "pay-qr": "apps/pay-qr.webp", "maiorder-start": "apps/maiorder-start.webp", "maiorder-kitchen": "apps/maiorder-kitchen.webp"};
+const APPIMG={"maistay-bargain": "apps/maistay-bargain.webp", "maistay-hostcenter": "apps/maistay-hostcenter.webp", "maistay-chat": "apps/maistay-chat.webp", "maistay-bookings": "apps/maistay-bookings.webp", "maistay-alerts": "apps/maistay-alerts.webp", "maiorder-sell": "apps/maiorder-sell.webp", "kbkop-home": "apps/kbkop-home.webp", "kbkop-reservations": "apps/kbkop-reservations.webp", "kbkop-activity": "apps/kbkop-activity.webp", "kbkop-cleaning": "apps/kbkop-cleaning.webp", "maiorder-business": "apps/maiorder-business.webp", "kbkop-barber": "apps/kbkop-barber.webp", "maiorder-topmenu": "apps/maiorder-topmenu.webp", "maiorder-recipes": "apps/maiorder-recipes.webp", "pay-qr": "apps/pay-qr.webp", "maiorder-start": "apps/maiorder-start.webp", "maiorder-kitchen": "apps/maiorder-kitchen.webp"};
 let ROUTE_PATH=()=>{const p=location.pathname.replace(/^\/+|\/+$/g,'');return /^[a-z0-9-]+$/.test(p)?p:''},PRETTY=raw=>{if(raw==='admin')return;const want=(!raw||raw==='home')?'/':'/'+raw;if(location.pathname+location.hash!==want)history.replaceState(null,'',want)};
 addEventListener('popstate',()=>{if(!location.hash)render()});
 const MOCK={
@@ -531,6 +535,17 @@ const APPS=[
    ['Recipes & real costing','Every menu has a recipe with its batch yield. Ingredient prices come from actual purchases (the last five buys, averaged), so each sale records its true cost. Stock, purchases and packaging are tracked alongside.',SHOT('maiorder-recipes','MaiOrder recipe costing')],
    ['Know your best sellers','See what sells most by category for today, yesterday, 3, 7 or 30 days, so the kitchen knows exactly what to prepare.',SHOT('maiorder-topmenu','MaiOrder top menu ranking')],
    ['Profit trend & recalculate cost','Profit, sales and cost by day or month, with each day tappable for details. If a purchase was keyed wrongly, one “Recalculate cost” button corrects past sales after a preview. Staff PINs, permissions and a master activity log keep everything accountable.',SHOT('maiorder-business','MaiOrder business trend')],
+  ]},
+ {id:'maistay',name:'MaiStay',tag:'Malaysia\'s booking platform for homestays and hotels',
+  intro:'MaiStay (maistay.com) is our booking platform for homestays, hotels, guesthouses, chalets and resorts across Malaysia. Guests book at the host\'s own price with no booking fee, or post a budget and let hosts compete. Hosts list for free and pay only 5% when a booking comes in.',
+  who:'For guests: anyone looking for a stay in Malaysia. For hosts: homestay, guesthouse, chalet and small hotel owners.',
+  cta:[['Visit maistay.com','https://www.maistay.com'],['List your property free','https://www.maistay.com/host']],
+  secs:[
+   ['Bargain: name your budget','Guests choose the area, dates and what they are willing to pay. Verified hosts nearby get a notification and send their best offer, and the guest picks the deal they like within minutes.',SHOT('maistay-bargain','MaiStay bargain request')],
+   ['Host Center','One dashboard shows what needs the host first: cancellations to answer, guests arriving in the next 7 days, last-minute bookings, money ready to be paid out and the meals to prepare today.',SHOT('maistay-hostcenter','MaiStay Host Center dashboard')],
+   ['Chat between guest and host','Once a booking is paid, guest and host message each other inside MaiStay, so check-in times, parking and directions are settled without sharing personal numbers.',SHOT('maistay-chat','MaiStay guest and host messages')],
+   ['My bookings for guests','Every stay in one place: upcoming and past bookings, what was paid, meals added, the address with Google Maps and Waze links, and fair cancellation tiers.',SHOT('maistay-bookings','MaiStay guest bookings')],
+   ['Verified hosts, live notifications','Every host is verified with their MyKad and a live selfie before going live, and MaiStay holds the payment until check-out. Hosts and guests get instant notifications for new bookings, cancellations and offers.',SHOT('maistay-alerts','MaiStay notifications')],
   ]},
 ];
 // ===== Online order engine (reusable per business: add an entry to CARTS) =====
@@ -597,23 +612,23 @@ function digitalPage(){const em='kbkcitrawaja91@gmail.com',wa='60197512017';
  const waL=app=>`https://wa.me/${wa}?text=${encodeURIComponent(`Hi Ku Mohd Afif, I'm interested in ${app}. Could I get the user manual and a demo?`)}`;
  return `<a class="back" href="#home" data-goto="digital-teaser">← Back to home</a>
 <section class="dg-hero"><div class="eyebrow">KBK Digital · Digital transformation programme</div><h1 style="margin-top:12px">We built the apps that run our own businesses</h1>
- <p class="lead" style="margin-top:16px">Every KBK Citra Waja business runs on software we designed, built and use every day. No off-the-shelf system fitted a group of homestays, a barbershop, a stationery shop and a satay kedai, so our founder, an engineer, built two. Now we offer them to other Malaysian businesses.</p>
- <div class="dg-stats"><div><b>2</b><span>apps in daily use</span></div><div><b>4</b><span>KBK businesses running on them</span></div><div><b>7</b><span>locations managed</span></div><div><b>Phone · tablet · PC</b><span>works in any browser</span></div></div>
+ <p class="lead" style="margin-top:16px">Every KBK Citra Waja business runs on software we designed, built and use every day. No off-the-shelf system fitted a group of homestays, a barbershop, a stationery shop and a satay kedai, so our founder, an engineer, built them. Now we offer them to other Malaysian businesses, and MaiStay opens our booking platform to every homestay in Malaysia.</p>
+ <div class="dg-stats"><div><b>3</b><span>apps in daily use</span></div><div><b>4</b><span>KBK businesses running on them</span></div><div><b>7</b><span>locations managed</span></div><div><b>Phone · tablet · PC</b><span>works in any browser</span></div></div>
  <div class="dg-cta"><a class="wa-btn" href="${mail('KBKOp / MaiOrder')}">Request the user manual</a><a class="ghost-btn" href="#dg-contact" data-goto="dg-contact">Talk to the developer</a></div></section>
 <section><div class="eyebrow">Why our apps</div><h2 style="margin-top:10px">Proven on our own operations first</h2>
  <div class="cols3"><div class="feat"><h3>Built from real work</h3><p>Every screen exists because our own staff needed it: the booking list, the cleaning task, the kitchen ticket, the cost of a plate.</p></div>
  <div class="feat"><h3>Made for Malaysian SMEs</h3><p>Cash, transfer and online payments, bungkus orders, part-time staff and OTA bookings are built in, not bolted on.</p></div>
  <div class="feat"><h3>Owner-level insight</h3><p>Sales, cost and profit are worked out for you, by day, week and month, so decisions are based on numbers, not guesses.</p></div></div></section>
-${APPS.map(a=>`<section class="dg-app" id="app-${a.id}"><div class="dg-apphead">${appBadge(a)}<div><div class="eyebrow">${a.id==='kbkop'?'App 1 · Operations':'App 2 · Food & beverage'}</div><h2 style="margin-top:6px">${a.name}</h2><p class="dg-tag">${a.tag}</p></div></div>
+${APPS.map(a=>`<section class="dg-app" id="app-${a.id}"><div class="dg-apphead">${appBadge(a)}<div><div class="eyebrow">${({kbkop:'App 1 · Operations',maiorder:'App 2 · Food & beverage',maistay:'App 3 · Booking platform'})[a.id]}</div><h2 style="margin-top:6px">${a.name}</h2><p class="dg-tag">${a.tag}</p></div></div>
  <p class="lead" style="margin-top:18px;max-width:72ch">${a.intro}</p><p class="dg-who">${a.who}</p>
  <div class="dg-secs">${a.secs.map((s,i)=>`<div class="dg-sec ${i%2?'rev':''}"><div class="dg-txt"><div class="dg-n">${String(i+1).padStart(2,'0')}</div><h3>${s[0]}</h3><p>${s[1]}</p></div><div class="dg-vis">${s[2]}</div></div>`).join('')}</div>
- <div class="dg-appcta"><a class="wa-btn" href="${mail(a.name)}">Request the ${a.name} user manual</a><a class="ghost-btn" href="${waL(a.name)}" target="_blank" rel="noopener">Ask for a demo on WhatsApp</a></div></section>`).join('')}
+ <div class="dg-appcta">${a.cta?`<a class="wa-btn ms-y" href="${a.cta[0][1]}" target="_blank" rel="noopener">${a.cta[0][0]}</a><a class="ghost-btn" href="${a.cta[1][1]}" target="_blank" rel="noopener">${a.cta[1][0]}</a>`:`<a class="wa-btn" href="${mail(a.name)}">Request the ${a.name} user manual</a><a class="ghost-btn" href="${waL(a.name)}" target="_blank" rel="noopener">Ask for a demo on WhatsApp</a>`}</div></section>`).join('')}
 <section><div class="eyebrow">How it works</div><h2 style="margin-top:10px">From first email to go-live</h2>
  <ol class="steps"><li><h3>Request the manual</h3><p>Email us with your business type. We send the user manual so you can see every screen.</p></li>
  <li><h3>Live demo</h3><p>We walk you through the app with your own way of working in mind.</p></li>
  <li><h3>Quotation</h3><p>A clear quotation based on what you need, with setup tailored to your business.</p></li>
  <li><h3>Setup & training</h3><p>We set it up with your menu, rooms or products and train your team until they are comfortable.</p></li></ol>
- <p class="dg-note">Screens on this page are real screenshots from our own apps. Guest names and money amounts are blurred for privacy.</p></section>
+ <p class="dg-note">Screens on this page are real screenshots from our own apps. KBKOp and MaiOrder screens have guest names and money amounts blurred for privacy; MaiStay screens show sample data.</p></section>
 <section id="dg-contact"><div class="dg-dev"><div class="t-portrait"><img src="${CEO}" alt="Ku Mohd Afif Bin Ku Ishak"></div>
  <div><div class="eyebrow">Talk to the developer</div><h2 style="margin-top:10px">Ku Mohd Afif Bin Ku Ishak</h2><p class="dg-role">Founder, KBK Citra Waja · Engineer &amp; app developer</p>
  <p style="color:var(--ink-2);margin:12px 0 0;max-width:60ch">Send an email to request the user manual for an overview of the apps. I will then arrange a demo with you and prepare a quotation that fits your business.</p>
@@ -687,7 +702,7 @@ const roomSlug=k=>{const [l,i]=k.split('|');return 'r-'+l+'-'+i.toLowerCase().re
 const docId=k=>k.replace(/[^A-Za-z0-9]+/g,'_');
 // ---- live photo edits (db) ----
 let OVR={"kodiang|G1": {"key": "kodiang|G1", "added": [], "cover": null, "removed": ["1SE7z6I1aOt50mU0SkR6ib4Er54YGdnMg", "1Agvr2tdiZI0H0578euv8Udoq4_PPjxsT"]}, "kodiang|G2": {"key": "kodiang|G2", "added": [], "cover": "1jU0fOTASa1d60gqaonP0BSBlt1eLfANa", "removed": []}, "mutiara|Mutiara Unit 288": {"key": "mutiara|Mutiara Unit 288", "added": [], "cover": "1iFSaHJDc0p9fTHUS0sJz7ifg9W8j4s_S", "removed": ["1uJ9HO0jFYr_tf5Ay-QRP6XcQuTVgofRk", "1CzbB9oj1fvpid83_5clYL5LTsYCx7v6L", "1P2NFoWhXxyln52fWM_W27rn_km2ofAus", "1YQun_rXsvAhCgrZbd3Kqm9GsE-Q5f9Pm"]}, "prima|PR1MA Unit 1132": {"key": "prima|PR1MA Unit 1132", "added": [], "cover": "1dk1yj74Fqf9kBJykThYsH2wQPW91nYtS", "removed": ["1MUoj55EzirCm4gtRZwX9-6nHoehp91xc", "1edXdXPi6wi0jvi54nzHnAXhtWtvT5QDQ", "1J1GXQBls04_hz6dimPlkzzzGvUIt-_T0", "1wpgpiCgFyTN7XZDsXdaYstzYjRMxE7Pi", "1Q6S6uDuouinoxi3k93-4F7p4iq14sRyj", "1cQWe6BLi_0JjjdOLlGSHqBoB2385dDGw", "1fNkTWIUpUfvI-584YERvkgWXeKdXAS-7", "1HnSYyO2sO4wLMikul39huvsnaWyagRqe", "1tzEqMD2rGqWt6EAeGbD_9Eid4_cJiqQ8", "1291l6pFI8cM8BjuOQYKw3kAdpZLvtsSP", "1hELFbVvmc9Jn7a1u3mGlCfBaMDHmHvtK", "1o6kkL_C5d8Q4MYxDeXMeniugBekWgprk"]}}, DBX=null, ASSETS=null, CAN_EDIT=false;
-const APP_ICON={kbkop:'https://kbkop.vercel.app/icon-512.png',maiorder:'https://mai-order.vercel.app/icon-512.png'};
+const APP_ICON={kbkop:'https://kbkop.vercel.app/icon-512.png',maiorder:'https://mai-order.vercel.app/icon-512.png',maistay:'apps/maistay-icon.png'};
 const appBadge=a=>`<div class="dg-badge img"><img src="${APP_ICON[a.id]}" alt="${esc(a.name)} logo" onerror="this.parentNode.classList.remove('img');this.replaceWith(document.createTextNode('${a.name.slice(0,1)}'))"></div>`;
 // ---- editable website text (admin): overrides keyed by page + hash of the original text ----
 let TXT={};
