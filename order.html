@@ -434,6 +434,31 @@ body.is-admin .tbd{display:inline-block}
 .dg-badge.img{background:none;padding:0;overflow:hidden}.dg-badge.img img{width:100%;height:100%;object-fit:cover;display:block}
 .dg-apps .aico{width:22px;height:22px;border-radius:6px;vertical-align:-6px;margin-right:6px}
 [data-tk].tk-on{outline:1px dashed rgba(47,191,148,.7);outline-offset:3px;border-radius:4px;cursor:text}[data-tk].tk-on:focus{outline:2px solid var(--accent);background:rgba(47,191,148,.08)}[data-tk].tk-on.tk-ed{box-shadow:inset 3px 0 0 var(--tbd)}
+
+/* room photo viewer: fixed screen, photo + thumbnails always visible (Dec 2026) */
+html.ov-open,html.ov-open body{overflow:hidden;overscroll-behavior:none}
+.ov{overscroll-behavior:contain}
+.ovbox{height:min(100%,940px)}
+.ovscroll{display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.stage{flex:1 1 auto;min-height:140px;aspect-ratio:auto;max-height:none;touch-action:pan-y}
+.thumbs{flex:none}
+.bookbar{flex:none;max-height:52%;overflow-y:auto;overscroll-behavior:contain}
+.ovbox.booked .bookbar{max-height:none}
+.ovtop small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bk-tog{display:none}
+@media (max-width:700px){
+ .ov{padding:0}
+ .ovbox{width:100%;height:100%;max-height:100%;border:0;border-radius:0}
+ .ovtop{flex-wrap:nowrap;align-items:flex-start;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px}
+ .ovtop h3{font-size:16px}.ovtop small{font-size:12px}
+ .ovact{gap:6px}
+ .thumbs{padding:8px 12px!important;gap:6px}.thumbs button{width:58px;height:44px}
+ .bookbar{padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px))}
+ .bookbar:not(.open) .bpick,.bookbar:not(.open) .bf{display:none}
+ .bookbar:not(.open) .bsum{margin-top:0}
+ .bookbar.open{max-height:62%}
+ .bookbar.open .bk-tog{display:flex;width:100%;justify-content:center;background:none;border:0;color:var(--ink-2);font:inherit;font-size:12.5px;padding:0 0 8px;cursor:pointer}
+}
 </style>
 <header>
   <div class="wrap">
@@ -596,8 +621,8 @@ function bindCart(box,onClose){const id=box.dataset.cartid,C=CARTS[id],items=C.i
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=fin)};
  sync()}
 function openCart(id){let el=document.getElementById('cart');if(!el){el=document.createElement('div');el.id='cart';el.className='cart-ov';document.body.appendChild(el)}
- el.innerHTML=cartHTML(id,false);el.hidden=false;document.body.style.overflow='hidden';
- const close=()=>{el.hidden=true;el.innerHTML='';document.body.style.overflow=''};el.onclick=e=>{if(e.target===el)close()};bindCart(el.querySelector('.cart-box'),close)}
+ el.innerHTML=cartHTML(id,false);el.hidden=false;document.body.style.overflow='hidden';document.documentElement.classList.add('ov-open');
+ const close=()=>{el.hidden=true;el.innerHTML='';document.body.style.overflow='';document.documentElement.classList.remove('ov-open')};el.onclick=e=>{if(e.target===el)close()};bindCart(el.querySelector('.cart-box'),close)}
 function orderPage(id){const C=CARTS[id],b=BIZ.find(x=>x.biz_id===id),L=by('Locations',id)[0]||{};
  return `<a class="back" href="#${id}">← ${esc(C.name)}</a>
 <section class="order-hero"><img class="order-logo" src="${LOGO[id]}" alt="${esc(C.name)} logo"><div><div class="eyebrow">Tempahan online</div><h1 style="margin-top:8px">Tempah ${esc(C.name)}</h1>
@@ -981,6 +1006,8 @@ function openRoom(k,viewOnly){
      <div class="bsum"><span class="est" id="best">Pilih tarikh untuk lihat anggaran harga.</span><button type="button" class="wa-btn" id="bgo">Tempah sekarang</button></div></div></div>`;
   const show=j=>{const n=photosFor(k).length;if(!n)return;CUR.i=(j+n)%n;drawGallery()};
   el.querySelector('#ovp').onclick=()=>show(CUR.i-1);el.querySelector('#ovn').onclick=()=>show(CUR.i+1);
+  {const st=el.querySelector('.stage');let sx=null,sy=0;st.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+   st.addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))show(CUR.i+(dx<0?1:-1))},{passive:true})}
   el.querySelector('#ovth').onclick=e=>{const t=e.target.closest('[data-i]'),x=e.target.closest('[data-rm]'),c=e.target.closest('[data-cv]');
     if(x){const id=x.dataset.rm,o=OVR[k]||{};if(id.startsWith('a:'))saveRoom(k,{added:(o.added||[]).filter(a=>'a:'+a!==id),cover:o.cover===id?null:o.cover});else saveRoom(k,{removed:[...(o.removed||[]),id],cover:o.cover===id?null:o.cover});toast('Photo hidden from the website');return}
     if(c){saveRoom(k,{cover:c.dataset.cv});CUR.i=0;toast('Cover photo updated');return}
@@ -988,11 +1015,15 @@ function openRoom(k,viewOnly){
   if(CAN_EDIT){el.querySelector('#edbtn').onclick=()=>{CUR.edit=!CUR.edit;drawGallery()};
     el.querySelector('#edfile').onchange=e=>{const f=[...e.target.files];e.target.value='';if(f.length)addFiles(f)};
     el.querySelector('#edrm').onclick=()=>{saveRoom(k,{removed:[]});toast('Hidden photos restored')}}
-  if(viewOnly){el.querySelector('#bookbar').remove()}else bindBooking(el,k);
-  const close=()=>{CUR=null;el.hidden=true;el.innerHTML='';document.body.style.overflow='';document.removeEventListener('keydown',key);OV?.focus()};
+  if(viewOnly){el.querySelector('#bookbar').remove()}else{bindBooking(el,k);
+    const bb=el.querySelector('#bookbar'),small=()=>window.matchMedia('(max-width:700px)').matches;
+    const tg=document.createElement('button');tg.type='button';tg.className='bk-tog';tg.textContent='▾ Sembunyi borang, lihat gambar';bb.prepend(tg);
+    tg.onclick=()=>bb.classList.remove('open');
+    bb.addEventListener('click',e=>{if(!small()||bb.classList.contains('open'))return;if(e.target.closest('#bgo,.bsum')){e.preventDefault();e.stopPropagation();bb.classList.add('open');bb.scrollTop=0}},true);}
+  const close=()=>{CUR=null;el.hidden=true;el.innerHTML='';document.body.style.overflow='';document.documentElement.classList.remove('ov-open');document.removeEventListener('keydown',key);OV?.focus()};
   const key=e=>{if(e.key==='Escape')close();if(e.key==='ArrowRight'&&e.target.tagName!=='INPUT')show(CUR.i+1);if(e.key==='ArrowLeft'&&e.target.tagName!=='INPUT')show(CUR.i-1)};
   el.querySelector('#ovx').onclick=close;el.onclick=e=>{if(e.target===el)close()};document.addEventListener('keydown',key);
-  el.hidden=false;document.body.style.overflow='hidden';drawGallery();el.querySelector('#ovx').focus();
+  el.hidden=false;document.body.style.overflow='hidden';document.documentElement.classList.add('ov-open');drawGallery();el.querySelector('#ovx').focus();
 }
 document.addEventListener('click',e=>{const r=e.target.closest('[data-room]');if(r){OV=r;openRoom(r.dataset.room)}});
 
@@ -1033,7 +1064,7 @@ ${reviewsSection(id)}
 document.getElementById('hdrlogo').src=LOGO.kbk;
 
 const app=document.getElementById('app');let pending=null;
-function render(){const ovEl=document.getElementById('ov');if(ovEl&&!ovEl.hidden){ovEl.hidden=true;ovEl.innerHTML='';document.body.style.overflow=''}let id=location.hash.slice(1)||ROUTE_PATH();const rawId=id;let deepRoom=null;if(id.startsWith('r-')){deepRoom=Object.keys(DB.RoomPhotos).find(k=>roomSlug(k)===id);id='daleena'}CURID=id;PRETTY(rawId);const isStay=id==='stay';document.body.classList.toggle('focus',isStay);const b=BIZ.find(x=>x.biz_id===id);const isStory=id==='story'||id==='digital'||id==='order'||isStay;const isOrder=id==='order';app.innerHTML=isStay?stayPage():isOrder?orderPage('matsatay'):id==='story'?storyPage():id==='digital'?digitalPage():b?ent(id):home();if(isOrder){const bx=document.querySelector('.cart-box.inline');if(bx)bindCart(bx)}if(isStay){const bx=document.querySelector('[data-stay]');if(bx)bindStay(bx)}document.title=(isStay?"Tempah D'Aleena Collection · ":isOrder?'Tempah Mat Satay Kodiang · ':id==='story'?'Our Story · ':id==='digital'?'KBK Digital · ':b?b.name+' · ':'')+'KBK Citra Waja';setPageMeta(isStay?'stay':isOrder?'order':id);applyTexts();
+function render(){const ovEl=document.getElementById('ov');if(ovEl&&!ovEl.hidden){ovEl.hidden=true;ovEl.innerHTML='';document.body.style.overflow='';document.documentElement.classList.remove('ov-open')}let id=location.hash.slice(1)||ROUTE_PATH();const rawId=id;let deepRoom=null;if(id.startsWith('r-')){deepRoom=Object.keys(DB.RoomPhotos).find(k=>roomSlug(k)===id);id='daleena'}CURID=id;PRETTY(rawId);const isStay=id==='stay';document.body.classList.toggle('focus',isStay);const b=BIZ.find(x=>x.biz_id===id);const isStory=id==='story'||id==='digital'||id==='order'||isStay;const isOrder=id==='order';app.innerHTML=isStay?stayPage():isOrder?orderPage('matsatay'):id==='story'?storyPage():id==='digital'?digitalPage():b?ent(id):home();if(isOrder){const bx=document.querySelector('.cart-box.inline');if(bx)bindCart(bx)}if(isStay){const bx=document.querySelector('[data-stay]');if(bx)bindStay(bx)}document.title=(isStay?"Tempah D'Aleena Collection · ":isOrder?'Tempah Mat Satay Kodiang · ':id==='story'?'Our Story · ':id==='digital'?'KBK Digital · ':b?b.name+' · ':'')+'KBK Citra Waja';setPageMeta(isStay?'stay':isOrder?'order':id);applyTexts();
  if(deepRoom){const r=document.querySelector(`[data-room="${deepRoom}"]`);if(r){r.scrollIntoView({block:'center'});OV=r;openRoom(deepRoom)}return}
  if(pending&&!b&&!isStory){const el=document.getElementById(pending);pending=null;if(el){el.scrollIntoView();return}}window.scrollTo(0,0)}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-cart]');if(c){openCart(c.dataset.cart);return}});
